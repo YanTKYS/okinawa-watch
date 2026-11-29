@@ -75,4 +75,6 @@ PRではテスト・少量の実取得・静的生成を行い、結果をartifa
 
 情報源の調査根拠・実取得の成否・受け入れ条件の状況は [docs/verification.md](docs/verification.md) にまとめています。
 
+主要な変更の履歴は [CHANGELOG.md](CHANGELOG.md) にまとめています。
+
 別媒体の取得・条件確認と追加前後の評価は [docs/source-diversity.md](docs/source-diversity.md)。CIの `source-comparison.json` では、号外NETの2地域を1媒体として、採用全件と通常表示それぞれの媒体・分野の比率を確認できます。
