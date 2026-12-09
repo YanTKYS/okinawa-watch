@@ -1,7 +1,31 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T08:37:57+09:00",
+  "updated_at": "2026-12-09T20:40:51+09:00",
   "articles": [
+    {
+      "title": "【うるま市】市内の事業者の逸品を集めた「うるまのお歳暮」が、12/12からうるマルシェとホームセンタータバタ石川店で販売されます。",
+      "url": "https://okinawa-uruma.goguynet.jp/2026/12/09/uruma-oseibo/",
+      "published_at": "2026-12-09T14:15:00+09:00",
+      "source_categories": [
+        "イベント",
+        "うるまのお歳暮",
+        "うるマルシェ",
+        "前原"
+      ],
+      "id": "02e64a98879a27925ba0",
+      "source_id": "goguynet-okinawa-uruma",
+      "source_name": "号外NET 沖縄市・うるま市",
+      "publisher": "号外NET",
+      "collected_at": "2026-12-09T20:40:51+09:00",
+      "last_seen_at": "2026-12-09T20:40:51+09:00",
+      "provenance": "feed",
+      "timing": null,
+      "labels": [
+        "発見"
+      ],
+      "topic": "催し・体験",
+      "region": "うるま市"
+    },
     {
       "title": "【那覇市】那覇オーパ2階に「あみキッズクリニック」が11月に開院！日曜午前も診療の小児科クリニックです。",
       "url": "https://naha.goguynet.jp/2026/12/09/amikids/",
@@ -17,7 +41,7 @@
       "source_name": "号外NET 那覇市",
       "publisher": "号外NET",
       "collected_at": "2026-12-09T08:37:57+09:00",
-      "last_seen_at": "2026-12-09T08:37:57+09:00",
+      "last_seen_at": "2026-12-09T20:40:51+09:00",
       "provenance": "feed",
       "timing": null,
       "labels": [
@@ -41,7 +65,7 @@
       "source_name": "号外NET 那覇市",
       "publisher": "号外NET",
       "collected_at": "2026-12-08T11:17:37+09:00",
-      "last_seen_at": "2026-12-09T08:37:57+09:00",
+      "last_seen_at": "2026-12-09T20:40:51+09:00",
       "provenance": "feed",
       "timing": null,
       "labels": [
@@ -65,7 +89,7 @@
       "source_name": "号外NET 那覇市",
       "publisher": "号外NET",
       "collected_at": "2026-12-07T17:33:01+09:00",
-      "last_seen_at": "2026-12-09T08:37:57+09:00",
+      "last_seen_at": "2026-12-09T20:40:51+09:00",
       "provenance": "feed",
       "timing": null,
       "labels": [
@@ -89,7 +113,7 @@
       "source_name": "号外NET 沖縄市・うるま市",
       "publisher": "号外NET",
       "collected_at": "2026-12-05T17:01:30+09:00",
-      "last_seen_at": "2026-12-09T08:37:57+09:00",
+      "last_seen_at": "2026-12-09T20:40:51+09:00",
       "provenance": "feed",
       "timing": null,
       "labels": [
@@ -113,7 +137,7 @@
       "source_name": "号外NET 沖縄市・うるま市",
       "publisher": "号外NET",
       "collected_at": "2026-12-05T17:01:30+09:00",
-      "last_seen_at": "2026-12-09T08:37:57+09:00",
+      "last_seen_at": "2026-12-09T20:40:51+09:00",
       "provenance": "feed",
       "timing": null,
       "labels": [
@@ -137,7 +161,7 @@
       "source_name": "号外NET 那覇市",
       "publisher": "号外NET",
       "collected_at": "2026-12-05T17:01:30+09:00",
-      "last_seen_at": "2026-12-09T08:37:57+09:00",
+      "last_seen_at": "2026-12-09T20:40:51+09:00",
       "provenance": "feed",
       "timing": null,
       "labels": [
@@ -161,7 +185,7 @@
       "source_name": "号外NET 沖縄市・うるま市",
       "publisher": "号外NET",
       "collected_at": "2026-12-04T22:27:43+09:00",
-      "last_seen_at": "2026-12-09T08:37:57+09:00",
+      "last_seen_at": "2026-12-09T20:40:51+09:00",
       "provenance": "feed",
       "timing": null,
       "labels": [
@@ -185,7 +209,7 @@
       "source_name": "号外NET 那覇市",
       "publisher": "号外NET",
       "collected_at": "2026-12-04T22:27:43+09:00",
-      "last_seen_at": "2026-12-09T08:37:57+09:00",
+      "last_seen_at": "2026-12-09T20:40:51+09:00",
       "provenance": "feed",
       "timing": null,
       "labels": [
@@ -209,7 +233,7 @@
       "source_name": "号外NET 沖縄市・うるま市",
       "publisher": "号外NET",
       "collected_at": "2026-12-04T00:07:58+09:00",
-      "last_seen_at": "2026-12-09T08:37:57+09:00",
+      "last_seen_at": "2026-12-09T20:40:51+09:00",
       "provenance": "feed",
       "timing": null,
       "labels": [
@@ -233,7 +257,7 @@
       "source_name": "号外NET 那覇市",
       "publisher": "号外NET",
       "collected_at": "2026-12-04T00:07:58+09:00",
-      "last_seen_at": "2026-12-09T08:37:57+09:00",
+      "last_seen_at": "2026-12-09T20:40:51+09:00",
       "provenance": "feed",
       "timing": null,
       "labels": [
@@ -257,7 +281,7 @@
       "source_name": "号外NET 沖縄市・うるま市",
       "publisher": "号外NET",
       "collected_at": "2026-12-02T19:59:10+09:00",
-      "last_seen_at": "2026-12-09T08:37:57+09:00",
+      "last_seen_at": "2026-12-09T20:40:51+09:00",
       "provenance": "feed",
       "timing": null,
       "labels": [
@@ -281,7 +305,7 @@
       "source_name": "号外NET 那覇市",
       "publisher": "号外NET",
       "collected_at": "2026-12-02T19:59:10+09:00",
-      "last_seen_at": "2026-12-09T08:37:57+09:00",
+      "last_seen_at": "2026-12-09T20:40:51+09:00",
       "provenance": "feed",
       "timing": null,
       "labels": [
@@ -305,7 +329,7 @@
       "source_name": "号外NET 那覇市",
       "publisher": "号外NET",
       "collected_at": "2026-12-01T11:34:03+09:00",
-      "last_seen_at": "2026-12-09T08:37:57+09:00",
+      "last_seen_at": "2026-12-09T20:40:51+09:00",
       "provenance": "feed",
       "timing": null,
       "labels": [
@@ -329,7 +353,7 @@
       "source_name": "号外NET 那覇市",
       "publisher": "号外NET",
       "collected_at": "2026-11-30T17:41:23+09:00",
-      "last_seen_at": "2026-12-09T08:37:57+09:00",
+      "last_seen_at": "2026-12-09T20:40:51+09:00",
       "provenance": "feed",
       "timing": null,
       "labels": [
@@ -353,7 +377,7 @@
       "source_name": "号外NET 沖縄市・うるま市",
       "publisher": "号外NET",
       "collected_at": "2026-11-29T16:41:09+09:00",
-      "last_seen_at": "2026-12-09T08:37:57+09:00",
+      "last_seen_at": "2026-12-09T20:40:51+09:00",
       "provenance": "feed",
       "timing": null,
       "labels": [
@@ -425,7 +449,7 @@
       "source_name": "号外NET 沖縄市・うるま市",
       "publisher": "号外NET",
       "collected_at": "2026-11-27T17:47:20+09:00",
-      "last_seen_at": "2026-12-09T08:37:57+09:00",
+      "last_seen_at": "2026-12-09T20:40:51+09:00",
       "provenance": "feed",
       "timing": null,
       "labels": [
@@ -473,7 +497,7 @@
       "source_name": "号外NET 沖縄市・うるま市",
       "publisher": "号外NET",
       "collected_at": "2026-11-26T17:35:27+09:00",
-      "last_seen_at": "2026-12-09T08:37:57+09:00",
+      "last_seen_at": "2026-12-09T20:40:51+09:00",
       "provenance": "feed",
       "timing": null,
       "labels": [
@@ -688,7 +712,7 @@
       "source_name": "ジャブログ",
       "publisher": "ジャブログ",
       "collected_at": "2026-11-22T04:27:18+09:00",
-      "last_seen_at": "2026-12-09T08:37:57+09:00",
+      "last_seen_at": "2026-12-09T20:40:51+09:00",
       "provenance": "feed",
       "timing": null,
       "labels": [
@@ -1814,7 +1838,7 @@
       "source_name": "ジャブログ",
       "publisher": "ジャブログ",
       "collected_at": "2026-11-04T12:37:49+09:00",
-      "last_seen_at": "2026-12-09T08:37:57+09:00",
+      "last_seen_at": "2026-12-09T20:40:51+09:00",
       "provenance": "feed",
       "timing": null,
       "labels": [
@@ -1837,7 +1861,7 @@
       "source_name": "ジャブログ",
       "publisher": "ジャブログ",
       "collected_at": "2026-11-04T12:37:49+09:00",
-      "last_seen_at": "2026-12-09T08:37:57+09:00",
+      "last_seen_at": "2026-12-09T20:40:51+09:00",
       "provenance": "feed",
       "timing": null,
       "labels": [
@@ -1884,7 +1908,7 @@
       "source_name": "ジャブログ",
       "publisher": "ジャブログ",
       "collected_at": "2026-11-04T12:37:49+09:00",
-      "last_seen_at": "2026-12-09T08:37:57+09:00",
+      "last_seen_at": "2026-12-09T20:40:51+09:00",
       "provenance": "feed",
       "timing": null,
       "labels": [
@@ -1907,7 +1931,7 @@
       "source_name": "ジャブログ",
       "publisher": "ジャブログ",
       "collected_at": "2026-11-04T12:37:49+09:00",
-      "last_seen_at": "2026-12-09T08:37:57+09:00",
+      "last_seen_at": "2026-12-09T20:40:51+09:00",
       "provenance": "feed",
       "timing": null,
       "labels": [
@@ -1930,7 +1954,7 @@
       "source_name": "ジャブログ",
       "publisher": "ジャブログ",
       "collected_at": "2026-11-04T12:37:49+09:00",
-      "last_seen_at": "2026-12-09T08:37:57+09:00",
+      "last_seen_at": "2026-12-09T20:40:51+09:00",
       "provenance": "feed",
       "timing": null,
       "labels": [
@@ -1953,7 +1977,7 @@
       "source_name": "ジャブログ",
       "publisher": "ジャブログ",
       "collected_at": "2026-11-04T12:37:49+09:00",
-      "last_seen_at": "2026-12-09T08:37:57+09:00",
+      "last_seen_at": "2026-12-09T20:40:51+09:00",
       "provenance": "feed",
       "timing": null,
       "labels": [
@@ -1976,7 +2000,7 @@
       "source_name": "ジャブログ",
       "publisher": "ジャブログ",
       "collected_at": "2026-11-04T12:37:49+09:00",
-      "last_seen_at": "2026-12-09T08:37:57+09:00",
+      "last_seen_at": "2026-12-09T20:40:51+09:00",
       "provenance": "feed",
       "timing": null,
       "labels": [
