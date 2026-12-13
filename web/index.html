@@ -36,11 +36,15 @@
       <p id="filter-help" class="filter-help"></p>
       <div class="subfilters">
         <label class="topic-filter"><span class="field-name">分野</span><select id="topic"><option value="">すべての分野</option></select></label>
-        <label class="check"><input id="expired" type="checkbox">終了日を過ぎた情報も表示</label>
-        <label class="check"><input id="older" type="checkbox">古い・掲載日不明の未確認情報も表示</label>
+        <label class="check"><input id="expired" type="checkbox">終了日を過ぎた情報も表示<span id="expired-count" class="check-count"></span></label>
+        <label class="check"><input id="older" type="checkbox">古い・掲載日不明の未確認情報も表示<span id="older-count" class="check-count"></span></label>
         <span class="sort-note">表示区分ごとの新着順</span>
       </div>
     </div>
+  </section>
+  <section id="attention" class="attention" aria-labelledby="attention-title" hidden>
+    <h2 id="attention-title" class="attention-title">確認理由のある掲載情報<span class="attention-scope">全掲載情報の件数</span></h2>
+    <ul id="attention-list" class="attention-list"></ul>
   </section>
   <section id="results" tabindex="-1" aria-labelledby="list-title"><div class="list-heading"><h2 id="list-title" class="chapter-title">記事一覧</h2><p id="count" role="status" aria-live="polite"></p></div><p id="empty" hidden></p><button id="empty-events" type="button" hidden>日付未確認の催しを探す</button><ul id="articles"></ul></section>
   <details id="visibility-details" class="about"><summary id="visibility-summary">表示から外した情報</summary><p>終了日経過や掲載の古さで通常表示から外した情報です。絞り込みによる非表示は含みません。「すべて」と上のチェックで記事を表示できます。掲載の古さは、催しの終了を意味しません。</p><ul id="visibility-log"></ul></details>

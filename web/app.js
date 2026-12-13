@@ -37,6 +37,8 @@ function cardFor({ article, state }) {
   const link = originalLink(article);
   if (!link) return null;
   const li = element("li");
+  // 通常表示から外された情報を、利用者の操作で表示している場合だけ印を付ける（注意帯の移動先）。
+  if (state.hidden_reason) li.dataset.hold = state.hidden_reason === "confirmed_ended" ? "ended" : "older";
   const card = element("article", null, state.status === "ended" ? "ended" : "");
   const facts = element("dl", null, "article-facts");
   const context = element("div", null, "fact-row");
@@ -123,6 +125,97 @@ function restoreReading() {
   const link = [...document.querySelectorAll("#articles h3 a")].find(a => a.href === saved.article);
   if (link) link.focus({ preventScroll: true });
 }
+// 注意帯：既存の表示判定（state.status / state.hidden_reason）を数え、理由と既存の導線を一組にして示す。
+// 緊急度や重要度は推定しない。並びは既存の表示順（通常表示 → 古い掲載 → 終了日経過）のまま。該当がなければ帯を出さない。
+const ATTENTION = [
+  {
+    kind: "events", title: "日付未確認の催し", lead: "日付未確認の催しを", action: "表示",
+    match: state => !state.hidden_reason && state.status === "unverified_event",
+    reason: () => "開催日を確認できていません。年などは補わず、開催中とは限りません。"
+  },
+  {
+    kind: "older", title: "古い・掲載日不明の未確認情報", lead: "古い掲載情報へ", action: "移動",
+    match: state => state.hidden_reason === "old_unverified" || state.hidden_reason === "freshness_unknown",
+    reason: () => `公開日（不明なら初回取得日）から${policy.unverified_max_age_days}日超、または掲載日不明です。通常表示から外しており、終了を意味しません。`
+  },
+  {
+    kind: "ended", title: "終了日を経過した情報", lead: "終了日経過の情報へ", action: "移動",
+    match: state => state.hidden_reason === "confirmed_ended",
+    reason: () => "確認できた終了日を過ぎています。通常表示から外しています。"
+  }
+];
+function attentionAction(kind) {
+  if (kind === "events") {
+    $("topic").value = ""; // 件数と同じ範囲を開くため、分野の絞り込みは外す
+    selectFilter("催し（日付未確認）");
+    return;
+  }
+  // 通常表示から外した情報は、対象が必ず含まれる「すべて」で、既存のチェックを入れて開く。
+  setFilter("すべて");
+  $("topic").value = "";
+  $(kind === "ended" ? "expired" : "older").checked = true;
+  render();
+  saveURL();
+  const target = document.querySelector(`#articles li[data-hold="${kind}"] h3 a`);
+  if (target) target.focus();
+}
+// 理由は削除せず、狭い幅では既定で閉じる（種類名のボタンで開く）。利用者が開閉した状態は再描画後も保つ。
+const narrowQuery = window.matchMedia("(max-width: 599px)");
+const reasonChoice = {};
+const reasonOpen = kind => reasonChoice[kind] ?? !narrowQuery.matches;
+function renderAttention(entries) {
+  const active = document.activeElement?.dataset;
+  const kept = active?.attention ? `[data-attention="${active.attention}"]`
+    : active?.attentionToggle ? `[data-attention-toggle="${active.attentionToggle}"]` : null;
+  const items = ATTENTION.map(item => ({ ...item, count: entries.filter(entry => item.match(entry.state)).length }))
+    .filter(item => item.count > 0);
+  $("attention").hidden = items.length === 0;
+  $("attention-list").replaceChildren(...items.map(item => {
+    const li = element("li", null, "attention-item");
+    li.dataset.kind = item.kind;
+    const count = element("p", null, "attention-count");
+    count.append(element("strong", String(item.count)), element("span", "件"));
+    const reason = element("p", item.reason(), "attention-reason");
+    reason.id = `attention-${item.kind}-reason`;
+    reason.hidden = !reasonOpen(item.kind);
+    const kind = element("h3", null, "attention-kind");
+    const toggle = element("button", null, "attention-toggle");
+    toggle.type = "button";
+    toggle.dataset.attentionToggle = item.kind;
+    toggle.setAttribute("aria-expanded", String(!reason.hidden));
+    toggle.setAttribute("aria-controls", reason.id);
+    toggle.append(element("span", item.title), element("span", "理由", "attention-hint"));
+    toggle.addEventListener("click", () => {
+      reasonChoice[item.kind] = reason.hidden;
+      reason.hidden = !reasonChoice[item.kind];
+      toggle.setAttribute("aria-expanded", String(!reason.hidden));
+    });
+    kind.append(toggle);
+    const button = element("button", null, "attention-action");
+    button.type = "button";
+    button.dataset.attention = item.kind;
+    button.setAttribute("aria-describedby", reason.id);
+    if (item.kind === "events") { // 既存の分類ボタンと同じく、選択中は印と文字で示す
+      button.setAttribute("aria-pressed", String(filter === "催し（日付未確認）"));
+      const mark = element("span", "✓", "selection-mark");
+      mark.setAttribute("aria-hidden", "true");
+      button.append(mark);
+    }
+    // 狭い幅では「表示」「移動」だけを見せる。先頭の語は視覚的に隠すだけで、読み上げ・アクセシブルネームには残る。
+    button.append(element("span", item.lead, "attention-lead"), document.createTextNode(item.action));
+    button.addEventListener("click", () => attentionAction(item.kind));
+    li.append(count, kind, button, reason);
+    return li;
+  }));
+  // 離れた位置にあるチェックにも、同じ理由と件数を添える。
+  for (const [id, kind] of [["expired", "ended"], ["older", "older"]]) {
+    const item = items.find(entry => entry.kind === kind);
+    $(`${id}-count`).textContent = item ? `（${item.count}件）` : "";
+    if (item) $(id).setAttribute("aria-describedby", `attention-${kind}-reason`);
+    else $(id).removeAttribute("aria-describedby");
+  }
+  if (kept) document.querySelector(kept)?.focus({ preventScroll: true });
+}
 function render() {
   renderedDay = todayJST();
   const entries = display.entries(articles, policy);
@@ -146,6 +239,7 @@ function render() {
     if (link) link.focus({ preventScroll: true });
     else $("results").focus({ preventScroll: true }); // 対象が非表示になった場合は一覧の先頭へ
   }
+  renderAttention(entries);
   const hidden = entries.filter(entry => entry.state.hidden_reason);
   $("visibility-summary").textContent = `通常表示から外す情報・理由（${hidden.length}件）`;
   $("visibility-log").replaceChildren(...hidden.map(({ article, state }) => {
@@ -180,6 +274,7 @@ async function init() {
       const link = event.target.closest("h3 a");
       if (link) history.replaceState({ scroll: window.scrollY, article: link.href }, "", location.href);
     });
+    narrowQuery.addEventListener("change", () => render());
     window.addEventListener("popstate", () => { readURL(); render(); restoreReading(); });
     readURL();
     history.replaceState(history.state, "", urlFor()); // 不正な条件はURLからも外す
