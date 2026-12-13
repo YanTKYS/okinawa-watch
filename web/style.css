@@ -6,6 +6,11 @@
   --reading-line: #c9bda6;
   --reading-muted: #4c5967;
   --reading-link: #254f79;
+  /* 注意帯（照屋の石獅子）：主色・本文・地色・補助色 */
+  --attn-red: #9d331e;
+  --attn-ink: #302b24;
+  --attn-paper: #f7f4ec;
+  --attn-yellow: #f6c34e;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -186,6 +191,63 @@ input[type="checkbox"] {
 }
 .sort-note { margin-inline-start: auto; color: var(--ot-muted); }
 
+/* 注意帯：黒と黄の帯に、理由・件数・既存の導線を一組で置く。該当がなければ出さない。 */
+.attention {
+  margin-block-start: 16px;
+  background: var(--attn-ink);
+  color: var(--attn-paper);
+}
+.attention::before {
+  content: "";
+  display: block;
+  height: 8px;
+  background: repeating-linear-gradient(135deg, var(--attn-yellow) 0 10px, var(--attn-ink) 10px 20px);
+}
+.attention-title {
+  margin: 0;
+  padding: 14px 16px 0;
+  font-family: var(--ot-font-gothic);
+  font-size: .95rem;
+  font-weight: 800;
+}
+.attention-title::before { display: none; }
+.attention-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px 16px 16px;
+}
+.attention-item {
+  display: grid;
+  grid-template-columns: 5.2em minmax(0, 1fr) auto;
+  grid-template-areas: "count kind action" "count reason action";
+  align-items: center;
+  gap: 2px 14px;
+  padding-block: 10px;
+}
+.attention-item + .attention-item { border-block-start: 1px solid #5a5247; }
+.attention-count { grid-area: count; margin: 0; color: var(--attn-yellow); font-weight: 800; line-height: 1; white-space: nowrap; }
+.attention-count strong { font-size: 2.1rem; font-variant-numeric: tabular-nums; }
+.attention-count span { margin-inline-start: 2px; font-size: .9rem; }
+.attention-kind { grid-area: kind; align-self: end; margin: 0; font-size: .95rem; font-weight: 800; line-height: 1.4; }
+.attention-reason { grid-area: reason; align-self: start; margin: 0; font-size: .82rem; line-height: 1.55; }
+.attention-action {
+  grid-area: action;
+  background: var(--attn-yellow);
+  color: var(--attn-ink);
+  border: 2px solid var(--attn-yellow);
+  border-radius: 2px;
+  padding: 4px 14px;
+  font-size: .9rem;
+  font-weight: 800;
+}
+.attention-action:hover { background: var(--attn-paper); border-color: var(--attn-paper); }
+.attention-action[aria-pressed="true"] { background: transparent; color: var(--attn-yellow); }
+.check-count:empty { display: none; }
+.check-count { margin-inline-start: .3em; color: var(--ot-muted); font-variant-numeric: tabular-nums; }
+/* 通常表示から戻した情報だけ赤茶の枠で囲む。終了日経過は実線、古い掲載は破線。文字の理由も各記事に残る。 */
+#articles li[data-hold] article { outline: 2px solid var(--attn-red); outline-offset: -2px; }
+#articles li[data-hold="older"] article { outline-style: dashed; }
+
 .list-heading {
   display: flex;
   justify-content: space-between;
@@ -309,6 +371,20 @@ footer p { margin: 0 0 4px; }
   .subfilters { display: grid; gap: 0; padding-block-start: 3px; }
   .topic-filter { justify-content: space-between; }
   .list-heading { padding-block: 5px; }
+  .attention { margin-block-start: 10px; }
+  .attention-title { padding-block-start: 10px; }
+  .attention-title { font-size: .88rem; }
+  .attention-list { padding-block-end: 12px; }
+  .attention-item {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "count kind action" "reason reason reason";
+    gap: 0 10px;
+    padding-block: 6px;
+  }
+  .attention-count strong { font-size: 1.6rem; }
+  .attention-kind { align-self: center; font-size: .86rem; }
+  .attention-reason { margin-block-start: 3px; font-size: .78rem; line-height: 1.5; }
+  .attention-action { padding-inline: 8px; font-size: .8rem; }
   article { padding: 10px; }
   article h3 { font-size: 1rem; margin-block-end: 5px; }
   .fact-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
