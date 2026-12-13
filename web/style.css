@@ -228,7 +228,24 @@ input[type="checkbox"] {
 .attention-count { grid-area: count; margin: 0; color: var(--attn-yellow); font-weight: 800; line-height: 1; white-space: nowrap; }
 .attention-count strong { font-size: 2.1rem; font-variant-numeric: tabular-nums; }
 .attention-count span { margin-inline-start: 2px; font-size: .9rem; }
+.attention-scope { margin-inline-start: .8em; color: #cfc6b4; font-size: .76rem; font-weight: 400; }
 .attention-kind { grid-area: kind; align-self: end; margin: 0; font-size: .95rem; font-weight: 800; line-height: 1.4; }
+.attention-toggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 .6em;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+.attention-hint { color: #cfc6b4; font-size: .76rem; font-weight: 400; text-decoration: underline; text-underline-offset: .2em; }
+.attention-toggle[aria-expanded="false"] .attention-hint::after { content: " ▸"; }
+.attention-toggle[aria-expanded="true"] .attention-hint::after { content: " ▾"; }
 .attention-reason { grid-area: reason; align-self: start; margin: 0; font-size: .82rem; line-height: 1.55; }
 .attention-action {
   grid-area: action;
@@ -374,7 +391,16 @@ footer p { margin: 0 0 4px; }
   .attention { margin-block-start: 10px; }
   .attention-title { padding-block-start: 10px; }
   .attention-title { font-size: .88rem; }
-  .attention-list { padding-block-end: 12px; }
+  .attention-scope { margin-inline-start: .6em; font-size: .72rem; }
+  .attention-lead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .attention-list { padding-block-end: 8px; }
   .attention-item {
     grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-areas: "count kind action" "reason reason reason";
@@ -383,6 +409,8 @@ footer p { margin: 0 0 4px; }
   }
   .attention-count strong { font-size: 1.6rem; }
   .attention-kind { align-self: center; font-size: .86rem; }
+  .attention-hint { font-size: .72rem; }
+  .attention-toggle { min-height: 40px; align-content: center; }
   .attention-reason { margin-block-start: 3px; font-size: .78rem; line-height: 1.5; }
   .attention-action { padding-inline: 8px; font-size: .8rem; }
   article { padding: 10px; }
