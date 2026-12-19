@@ -12,6 +12,12 @@ okinawa-watch の主要な変更（情報源、収集・分類・鮮度判定、
 
 ## 未リリース
 
+### 変更：GitHub Actionsの依存バージョンを更新（[#19](https://github.com/YanTKYS/okinawa-watch/issues/19)）
+
+- `check.yml`・`collect.yml` の公式Actionを更新しました：checkout v4→v7、setup-python v5→v7、upload-artifact v4→v7、upload-pages-artifact v3→v5、deploy-pages v4→v5。実行条件・頻度・Python/Nodeのバージョン・権限・成果物は変更していません。
+- upload-pages-artifact v4以降は隠しファイルを既定で除外するため、`include-hidden-files: true` を指定し、従来どおり `.nojekyll` を公開物に含めます。
+- 予防保守が目的で、現状の脆弱性や侵害が確認されたものではありません。実際の収集・公開は未実行です。
+
 ### 変更：注意表示に「照屋の石獅子」を適用（[#15](https://github.com/YanTKYS/okinawa-watch/issues/15)）
 
 - 開催日未確認の催し・古い／掲載日不明の未確認情報・終了日経過の情報を、記事一覧の上の注意帯に、件数・理由・既存の絞り込みへの移動操作として示します。該当がない種類は出さず、すべて該当なしなら帯を出しません。
